@@ -3,6 +3,7 @@ import { generateFeed } from './rss'
 import { getAllPosts, getRecentPosts } from './posts'
 import { getEventYears } from './schedule'
 import { createHighlighter } from 'shiki'
+import type { LanguageRegistration } from 'shiki'
 import type { LinkToCardPluginOptions, UrlMetadata } from 'vitepress-linkcard'
 import { faviconLinkPlugin } from './plugins/faviconLinks'
 import fg from 'fast-glob'
@@ -178,12 +179,19 @@ export default defineConfig(async () => {
     )
   ).sort((a, b) => a - b)
   const eventYearsAsc = getEventYears().slice().sort((a, b) => a - b)
+  const tossGrammar = JSON.parse(
+    await fs.readFile(
+      path.resolve(process.cwd(), 'docs/.vitepress/grammars/toss.tmLanguage.json'),
+      'utf-8'
+    )
+  ) as LanguageRegistration
   const shikiHighlighter = await createHighlighter({
     themes: ['github-dark', 'github-light'],
       langs: [
           'ts', 'js', 'bash', 'json', 'yaml', 'markdown', 'vue', 'css', 'html', 'vim',
           'php', 'lisp', 'emacs-lisp', 'scheme', 'fsharp', 'haskell', 'c', 'cpp', 'xsl',
           'rust', 'go', 'python', 'ruby', 'perl', 'awk', 'clojure', 'mermaid', 'typescript',
+          tossGrammar,
       ]
   })
 

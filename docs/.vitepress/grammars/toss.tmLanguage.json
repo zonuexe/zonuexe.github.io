@@ -1,0 +1,240 @@
+{
+  "name": "toss",
+  "scopeName": "source.toss",
+  "displayName": "Toss",
+  "fileTypes": ["toss"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#quasiquote" },
+    { "include": "#macros" },
+    { "include": "#arithmetic" },
+    { "include": "#fetches" },
+    { "include": "#symbols" },
+    { "include": "#numbers" },
+    { "include": "#messages" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.toss",
+          "begin": "//",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.toss" }
+          },
+          "end": "$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.toss",
+          "begin": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.toss" }
+          },
+          "end": "'",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.toss" }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.toss",
+              "match": "\\\\['\\\\]"
+            }
+          ]
+        }
+      ]
+    },
+    "quasiquote": {
+      "patterns": [
+        {
+          "name": "keyword.operator.quasiquote.splice.toss",
+          "match": "%,@"
+        },
+        {
+          "name": "keyword.operator.quasiquote.unquote.toss",
+          "match": "%,"
+        },
+        {
+          "name": "keyword.operator.quasiquote.toss",
+          "match": "%`"
+        }
+      ]
+    },
+    "macros": {
+      "patterns": [
+        {
+          "name": "entity.name.function.macro.toss",
+          "match": "%[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "arithmetic": {
+      "patterns": [
+        {
+          "name": "meta.arithmetic.toss",
+          "begin": "\\$\\(",
+          "beginCaptures": {
+            "0": { "name": "keyword.other.arithmetic.toss" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.group.end.toss" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#arithmetic-group" },
+            { "include": "#arithmetic" },
+            { "include": "#fetches" },
+            { "include": "#arithmetic-numbers" },
+            { "include": "#arithmetic-operators" }
+          ]
+        }
+      ]
+    },
+    "arithmetic-group": {
+      "patterns": [
+        {
+          "name": "meta.arithmetic.group.toss",
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.group.begin.toss" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.group.end.toss" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#arithmetic-group" },
+            { "include": "#arithmetic" },
+            { "include": "#fetches" },
+            { "include": "#arithmetic-numbers" },
+            { "include": "#arithmetic-operators" }
+          ]
+        }
+      ]
+    },
+    "arithmetic-numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.toss",
+          "match": "[0-9]+(?:\\.[0-9]+)?"
+        }
+      ]
+    },
+    "arithmetic-operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.toss",
+          "match": "<=|>=|==|!=|<|>"
+        },
+        {
+          "name": "keyword.operator.arithmetic.toss",
+          "match": "[+\\-*/%]"
+        }
+      ]
+    },
+    "fetches": {
+      "patterns": [
+        {
+          "name": "variable.language.self.toss",
+          "match": "\\$self\\b"
+        },
+        {
+          "name": "variable.toss",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "symbols": {
+      "patterns": [
+        {
+          "name": "constant.other.symbol.toss",
+          "match": "#[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.toss",
+          "match": "-?[0-9]+(?:\\.[0-9]+)?"
+        }
+      ]
+    },
+    "messages": {
+      "patterns": [
+        {
+          "name": "variable.parameter.toss",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*(?:,|->))"
+        },
+        {
+          "name": "keyword.other.message.toss",
+          "match": "[A-Za-z_][A-Za-z0-9_]*:"
+        },
+        {
+          "name": "entity.name.function.message.toss",
+          "match": "[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.pipeline.toss",
+          "match": "\\|>"
+        },
+        {
+          "name": "keyword.operator.arrow.toss",
+          "match": "->"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.block.begin.toss",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.block.end.toss",
+          "match": "\\}"
+        },
+        {
+          "name": "punctuation.section.array.begin.toss",
+          "match": "\\["
+        },
+        {
+          "name": "punctuation.section.array.end.toss",
+          "match": "\\]"
+        },
+        {
+          "name": "punctuation.section.group.begin.toss",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.group.end.toss",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.separator.comma.toss",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.key-value.toss",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.terminator.statement.toss",
+          "match": "\\."
+        }
+      ]
+    }
+  }
+}
