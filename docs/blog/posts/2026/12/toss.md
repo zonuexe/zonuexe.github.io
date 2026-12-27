@@ -14,13 +14,15 @@ outline: [2, 3]
 
 「純粋」とはどういうことでしょうか。設計者の私が意図しているところは、すべての値はオブジェクトで、すべての相互作用はメッセージ（メソッド）で、その相互作用を読み書きしやすくする少数のコア構文だけを持つということです。加えて、その基盤の上でユーザーが読み書きしやすくなるDSLの基盤となるマクロを表現できるようにしています。
 
-処理系はJavaScriptへコンパイルし、Denoとブラウザで動きます。いまは0.0.1の開発版で、仕様はまだ変わります。
+処理系はJavaScriptへコンパイルし、Denoとブラウザで動きます。いまは0.1.0の開発版で、仕様はまだ変わります。公開入口は`jsr:@tosslang/toss@0.1.0`です。
 
 > すべては辞書であり、すべてはメッセージ。予約語はゼロ。
 
 処理系とexamplesの置き場はGitHubです。ライセンスはMPL-2.0です。
 
 [GitHub - zonuexe/toss](@:https://github.com/zonuexe/toss)
+
+[@tosslang/toss](@:https://jsr.io/@tosslang/toss)
 
 ## メッセージパッシングを軸に、コアを小さく保つ
 
@@ -239,9 +241,9 @@ JavaScriptとの境界は、明示します。
 
 ## いま書けること
 
-0.0.1の開発版として、次の範囲が動きます。
+0.1.0の開発版として、次の範囲が動きます。
 
-言語コアは、単項メッセージ、キーワードメッセージ、ブロック、マクロ、パイプラインです。値は、文字列、数値、真偽値、Nil、配列、名前付きシンボル、ユニークシンボルです。Nilは、値がないことを表す既定の値です。オブジェクトはclone、委譲、`%extend`、`$self`、`%super`、`perform:`まであります。配列は`map:`、`filter:`、`reduce:with:`、`filterMap:`、`flatMap:`を受け取ります。数値、文字列、真偽値、Nil、配列、オブジェクト、名前付きシンボル、ユニークシンボル、ブロックは`repeat:`を受け取り、同じレシーバを並べた新しい配列を作れます。JS参照と非同期結果は`repeat:`を受け取りません。オブジェクトの`repeat:`スロットは標準の定義より優先します。
+言語コアは、単項メッセージ、キーワードメッセージ、ブロック、マクロ、パイプラインです。値は、文字列、数値、真偽値、Nil、配列、名前付きシンボル、ユニークシンボルです。Nilは、値がないことを表す既定の値です。オブジェクトはclone、委譲、`%extend`、`$self`、`%super`、`perform:`まであります。配列は`map:`、`filter:`、`reduce:with:`、`filterMap:`、`flatMap:`、`join:`、`concat:`、`includes:`、`indexOf:`、`reverse`、`slice:to:`、`first`、`last`、`isEmpty`、`each:`、`find:`、`any:`、`all:`を受け取ります。文字列は`length`、`at:`、`split:`、`concat:`、`includes:`、`startsWith:`、`endsWith:`、`indexOf:`、`trim`、`toUpper`、`toLower`、`replace:with:`、`slice:to:`、`isEmpty`を受け取ります。数値、文字列、真偽値、Nil、配列、オブジェクト、名前付きシンボル、ユニークシンボル、ブロックは`repeat:`を受け取り、同じレシーバを並べた新しい配列を作れます。JS参照と非同期結果は`repeat:`を受け取りません。オブジェクトの`repeat:`スロットは標準の定義より優先します。
 
 道具としては、端末REPL、ブラウザREPL、ブラウザ内コンパイラ、事前コンパイルしたブラウザ実行があります。Honoの小さなアプリと、Vueのカウンターも、examplesに入っています。
 
@@ -258,6 +260,14 @@ Hello Worldはこれだけです。
 ```
 
 `examples/hello.toss`です。文字列に、引数なしのメッセージ`print`を送っています。`print`は、起動時に読み込まれる標準の定義が用意しているメッセージです。
+
+JSRから固定版を使うなら、こう試せます。
+
+```sh
+printf "'Hello, Toss!' print.\n" > hello.toss
+deno run --allow-read --allow-write jsr:@tosslang/toss@0.1.0/cli hello.toss -o hello.js
+deno run hello.js
+```
 
 リポジトリをcloneしてあるなら、こう試せます。Denoのバージョンはmiseで揃えます。
 
@@ -302,6 +312,21 @@ $results print.
 
 いまの`repeat:`は配列を返します。将来の版でジェネレータを返す変更を入れる場合、結果へ`at:`や`map:`や`length`を送るコード、`print`や`dump`や`inspect`で表示するコード、マクロ評価中に`inspect`するコード、`perform:withArguments:`の引数配列として渡すコード、JavaScriptへ配列として渡すコードが動かなくなるので、破壊的変更として変更履歴と移行手順を残します。
 
+配列の`join:`は、各要素の`toString`を文字列の区切りでつなぎます。`examples/array-join.toss`です。
+
+```toss
+(['red', 'green', 'blue'] join: ', ') print.
+([1, 2] concat: [3]) dump.
+```
+
+文字列の`split:`は、空でない区切りで分け、空の要素も残します。`examples/string-split.toss`です。
+
+```toss
+('red,green,blue' split: ',') dump.
+(' Toss ' trim) print.
+('ab' concat: 'cd') print.
+```
+
 ### オブジェクト
 
 `extend.toss`は、`%extend`とcloneによる継承を見せます。
@@ -341,7 +366,7 @@ $app get: '/hello/:name' handle: { context ->
 }.
 ```
 
-文字列を連結するメッセージがないので、アダプタの`join:with:`を二段にしています。`hono/app.toss`は、`GET /hello/:name`と`POST /echo`、ミドルウェア、エラー処理を持ちます。ルートや入力検証はアプリ側、Contextの操作はアダプタ側です。
+文字列には`concat:`があります。このHono例は、アダプタの`join:with:`を二段にしています。`hono/app.toss`は、`GET /hello/:name`と`POST /echo`、ミドルウェア、エラー処理を持ちます。ルートや入力検証はアプリ側、Contextの操作はアダプタ側です。
 
 ### ブラウザとREPL
 
@@ -388,7 +413,8 @@ toss> {
 - 束縛: `#` / `$`、括弧、パイプライン
 - ブロック: クロージャ、複数引数、Nil
 - 数値と制御: 算術メッセージ、`$()`、分岐、繰り返し、`repeat:`
-- 配列: 添字、`map:` / `reduce:with:` / `filter:` / `flatMap:`
+- 配列: 添字、`map:` / `reduce:with:` / `filter:` / `flatMap:` / `join:` / `concat:`
+- 文字列: `split:` / `concat:` / `trim`
 - オブジェクト: clone、メソッド、継承、動的呼び出し、親呼び出し、シンボル
 - モジュール: ファイル内の束縛と一つのexport
 - マクロ: 式マクロ、準クォート、衛生
@@ -403,6 +429,6 @@ toss> {
 
 文マクロと`%let` / `%const`は、将来の構文として残しています。`repeat:`の戻り値をジェネレータへ変える案も、入れるなら破壊的変更として扱います。その変更では、結果へ配列メッセージを送るコード、`print`や`dump`や`inspect`で表示するコード、マクロ評価中に`inspect`するコード、`perform:withArguments:`の引数配列として渡すコード、JavaScriptへ配列として渡すコードが移行対象になります。`@name`のannotationと、コロンによる型注釈は、接頭辞や方針だけ決まっていて、宣言や適用の詳細は未決です。型については、基本は動的言語のまま、型推論しやすい設計にします。`$foo`とメッセージを構文で分けたことも、その方向に効きます。エフェクトは、Lispの`unwind-protect`か、Flixのハンドラ寄りで考えています。Toss Language Tourに出てくる`$Effect`や`ensure:`は将来設計で、いまの言語契約には入っていません。エフェクトハンドラと確実な後処理は、ブロックと辞書の上に載せる方向で、同期的な再開が生成コードにどう響くかを測っている段階です。標準ライブラリのパスも、これから決めます。
 
-0.0.1は開発上の区切りです。コンパイラの初期対応環境はmacOSのDeno 2.9.7です。生成JavaScriptはDenoとブラウザESMを対象にします。三つのブラウザでの動作保証は、後のリリースで整える予定です。1.0より前でも、壊す変更には変更履歴と移行手順を付ける約束だけは先に置きました。
+0.1.0は開発上の区切りです。コンパイラの初期対応環境はmacOSのDeno 2.9.7です。生成JavaScriptはDenoとブラウザESMを対象にします。三つのブラウザでの動作保証は、後のリリースで整える予定です。1.0より前でも、壊す変更には変更履歴と移行手順を付ける約束だけは先に置きました。公開入口は`jsr:@tosslang/toss@0.1.0`です。
 
 設計判断は、Toss Language Tourと`docs/adr/`に残しています。次に触るなら、REPLで`#n bind: 4.`から始めるのが早いです。
