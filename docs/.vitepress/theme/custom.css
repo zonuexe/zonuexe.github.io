@@ -352,6 +352,15 @@ ol.event-list {
   }
 }
 
+.dark .vp-doc div[class*='language-'] pre.shiki,
+.dark .vp-doc div[class*='language-'] pre.shiki code {
+  background-color: transparent;
+}
+
+.dark .vp-doc div[class*='language-'] pre.shiki span {
+  color: var(--shiki-dark, inherit);
+}
+
 .vp-doc {
   h2 {
     border-top: none;

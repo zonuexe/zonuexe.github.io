@@ -7,6 +7,8 @@
     { "include": "#comments" },
     { "include": "#strings" },
     { "include": "#quasiquote" },
+    { "include": "#javascript-macro" },
+    { "include": "#extend-macro" },
     { "include": "#macros" },
     { "include": "#arithmetic" },
     { "include": "#fetches" },
@@ -63,6 +65,126 @@
         {
           "name": "keyword.operator.quasiquote.toss",
           "match": "%`"
+        }
+      ]
+    },
+    "javascript-macro": {
+      "patterns": [
+        {
+          "name": "meta.embedded.js.toss",
+          "begin": "%js\\(",
+          "beginCaptures": {
+            "0": { "name": "entity.name.function.macro.toss" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.group.end.toss" }
+          },
+          "patterns": [
+            { "include": "#fetches" },
+            { "include": "#javascript-nested" },
+            { "include": "source.js" }
+          ]
+        }
+      ]
+    },
+    "javascript-nested": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.group.begin.toss" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.group.end.toss" }
+          },
+          "patterns": [
+            { "include": "#fetches" },
+            { "include": "#javascript-nested" },
+            { "include": "source.js" }
+          ]
+        }
+      ]
+    },
+    "extend-macro": {
+      "patterns": [
+        {
+          "name": "meta.extend.toss",
+          "begin": "%extend\\(",
+          "beginCaptures": {
+            "0": { "name": "entity.name.function.macro.toss" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.group.end.toss" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#strings" },
+            { "include": "#quasiquote" },
+            { "include": "#javascript-macro" },
+            { "include": "#extend-macro" },
+            { "include": "#macros" },
+            { "include": "#arithmetic" },
+            { "include": "#fetches" },
+            { "include": "#symbols" },
+            { "include": "#numbers" },
+            { "include": "#extend-keys" },
+            { "include": "#extend-nested" },
+            { "include": "#messages" },
+            { "include": "#operators" },
+            { "include": "#punctuation" }
+          ]
+        }
+      ]
+    },
+    "extend-nested": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.group.begin.toss" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.group.end.toss" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#strings" },
+            { "include": "#quasiquote" },
+            { "include": "#javascript-macro" },
+            { "include": "#extend-macro" },
+            { "include": "#macros" },
+            { "include": "#arithmetic" },
+            { "include": "#fetches" },
+            { "include": "#symbols" },
+            { "include": "#numbers" },
+            { "include": "#extend-keys" },
+            { "include": "#extend-nested" },
+            { "include": "#messages" },
+            { "include": "#operators" },
+            { "include": "#punctuation" }
+          ]
+        }
+      ]
+    },
+    "extend-keys": {
+      "patterns": [
+        {
+          "match": "(?<=\\(|,)\\s*([A-Za-z_][A-Za-z0-9_]*)(:)",
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.toss" },
+            "2": { "name": "punctuation.separator.key-value.toss" }
+          }
+        },
+        {
+          "match": "^\\s*([A-Za-z_][A-Za-z0-9_]*)(:)",
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.toss" },
+            "2": { "name": "punctuation.separator.key-value.toss" }
+          }
         }
       ]
     },
@@ -142,10 +264,6 @@
     },
     "fetches": {
       "patterns": [
-        {
-          "name": "variable.language.self.toss",
-          "match": "\\$self\\b"
-        },
         {
           "name": "variable.toss",
           "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
