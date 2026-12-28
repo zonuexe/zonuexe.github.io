@@ -1,3 +1,72 @@
+- name: ドーナツLT
+  url: https://pon-de-dev.connpass.com/event/416495/
+  dates:
+  - 2027-02-03
+  roles:
+  - 会場スタッフ
+  location: 東京都豊島区
+  place: IT tower TOKYO
+
+- name: ぎんざRuby会議02
+  url: https://ginzarb.connpass.com/event/415057/
+  dates:
+  - 2027-01-23
+  location: 東京都中央区
+  place: 株式会社マイベスト
+
+- name: 非公式アフター御苑ハック->PHPカンファレンス関西2026
+  url: https://phphiunkaku.connpass.com/event/414499/
+  dates:
+  - 2027-01-17
+  roles:
+  - 主催
+  location: 京都府京都市上京区
+  place: 鴨沂会館
+
+- name: 非公式闇前夜祭->PHPカンファレンス関西2026
+  url: https://phphiunkaku.connpass.com/event/414496/
+  dates:
+  - 2027-01-15
+  roles:
+  - 主催
+  location: 京都府京都市下京区
+  place: キャンパスプラザ京都
+
+- name: BuriKaigi 2027
+  url: https://toyama-eng.connpass.com/event/411004/
+  dates:
+  - 2027-01-08
+  - 2027-01-09
+  roles:
+  - 30分枠発表
+  location: 富山県富山市
+  place: 富山国際会議場
+  hashtags:
+  - burikaigi
+
+- name: TechTAMA 2026 Conference / 多摩.dev
+  url: https://tamadev.connpass.com/event/408780/
+  dates:
+  - 2026-12-13
+  location: 東京都多摩市
+  place: 関戸公民館 大会議室（ヴィータ・コミューネ8階）
+  hashtags:
+  - techtama26conf
+  - tamadev
+  correction: 病欠のため欠席しました
+
+- name: YAPC::Tokyo 2026
+  url: https://yapcjapan.org/2026tokyo/
+  dates:
+  - 2026-11-28
+  - 2026-11-29
+  roles:
+  - 当日スタッフ
+  location: 東京都江東区
+  place: 東京ビッグサイト（東京国際展示場）
+  hashtags:
+  - yapcjapan
+
 - name: TechRAMEN 2026 Conference
   url: https://techramenconf.net/2026/
   dates:
@@ -177,6 +246,16 @@
   hashtags:
   - LaravelLiveJP
 
+- name: TSKaigi 2026
+  url: https://2026.tskaigi.org/
+  dates:
+  - 2026-05-22
+  - 2026-05-23
+  location: 東京都大田区
+  place: ベルサール羽田空港
+  hashtags:
+  - tskaigi
+
 - name: PHPカンファレンス香川2026
   url: https://phpcon.kagawa.jp/2026/
   dates:
@@ -223,15 +302,6 @@
   place: 中野セントラルパークカンファレンス
   hashtags:
   - phperkaigi
-
-- name: 第2回仙台PHP勉強会
-  url: https://phpug-sdj.connpass.com/event/383864/
-  dates:
-  - 2026-03-13
-  location: 宮城県仙台市青葉区
-  place: インフィニットループ
-  hashtags:
-  - sendaiphp
 
 - name: 福岡Rubyist会議05
   url: https://regional.rubykaigi.org/fukuoka05/
